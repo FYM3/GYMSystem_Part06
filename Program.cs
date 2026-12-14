@@ -32,6 +32,8 @@ namespace GYMSystem_Part06
             builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
 
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+
             builder.Services.AddAutoMapper(D =>
             {
                 D.AddProfile(new MappingProfile());

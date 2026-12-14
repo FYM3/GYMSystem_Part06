@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using GYMSystem_Part06.Entites;
+using GYMSystem_Part06.Repositories.Classes;
 using GYMSystem_Part06.Repositories.Interfaces;
 using GYMSystem_Part06.Services.Interfaces;
 using GYMSystem_Part06.ViewModels.Member;
@@ -11,11 +12,11 @@ namespace GYMSystem_Part06.Services.Classes
 {
     public class MemberService : IMemberService
     {
-        private readonly IMemberRepository _memberRepository;
-        private readonly IMemberShipRepository memberShipRepository;
+        private readonly IGenericRepository<Member> _memberRepository;
+        private readonly IGenericRepository<MemberShip> memberShipRepository;
         private readonly IMapper _mapper;
 
-        public MemberService(IMemberRepository memberRepository,IMemberShipRepository memberShipRepository, IMapper mapper)
+        public MemberService(IGenericRepository<Member> memberRepository, IGenericRepository<MemberShip> memberShipRepository, IMapper mapper)
         {
             this._memberRepository = memberRepository;
             this.memberShipRepository = memberShipRepository;
@@ -54,7 +55,7 @@ namespace GYMSystem_Part06.Services.Classes
 
         public async Task<bool> AddMemberAsync(CreateMemberViewModel model, CancellationToken ct = default)
         {
-            if (await _memberRepository.CheckEmailPhoneAsyncAsync(m => m.Email == model.Email && m.Phone == model.Phone, ct))
+            if (await _memberRepository.AnyAsync(m => m.Email == model.Email && m.Phone == model.Phone, ct))
                 return false;
 
             var member = _mapper.Map<Member>(model);
@@ -81,7 +82,7 @@ namespace GYMSystem_Part06.Services.Classes
             if (member == null)
                 return false;
 
-            var isEmailPhoneTaken = await _memberRepository.CheckEmailPhoneAsyncAsync(m => (m.Email == model.Email && m.Phone == model.Phone) && m.Id != Id, ct);
+            var isEmailPhoneTaken = await _memberRepository.AnyAsync(m => (m.Email == model.Email && m.Phone == model.Phone) && m.Id != Id, ct);
 
             if (isEmailPhoneTaken)
                 return false;
