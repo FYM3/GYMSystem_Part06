@@ -1,4 +1,5 @@
 using GYMSystem_Part06.Context;
+using GYMSystem_Part06.DataSeeding;
 using GYMSystem_Part06.Profiles;
 using GYMSystem_Part06.Repositories.Classes;
 using GYMSystem_Part06.Repositories.Interfaces;
@@ -10,7 +11,7 @@ namespace GYMSystem_Part06
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -37,6 +38,8 @@ namespace GYMSystem_Part06
             });
 
             var app = builder.Build();
+
+            await app.MigrateAndSeed();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
