@@ -4,7 +4,8 @@ namespace GYMSystem_Part06.ViewModels.Plan
 {
     public class EditPlanViewModel
     {
-        public string Name { get; set; }
+        public string 
+            Name { get; set; }
 
         [Required(ErrorMessage = "Description is required.")]
         public string Description { get; set; }

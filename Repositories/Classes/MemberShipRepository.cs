@@ -14,5 +14,16 @@ namespace GYMSystem_Part06.Repositories.Classes
             this.context = dBContext;
         }
 
+        public async Task<IEnumerable<MemberShip>> GetAllMembershipsWithMemberAdnPlanAsync(Expression<Func<MemberShip, bool>>? exp = null, CancellationToken ct = default)
+        {
+            return exp is null ?
+                await context.MemberShips.Include(x => x.Member).Include(x => x.Plan).AsNoTracking().ToListAsync(ct) :
+                await context.MemberShips.Include(x => x.Member).Include(x => x.Plan).Where(exp).AsNoTracking().ToListAsync(ct);
+        }
+
+        public async Task<DateTime?> GetLatestEndDateAsync(int memberId, DateTime dateTime, CancellationToken ct = default)
+        {
+            return await context.MemberShips.Where(X => X.MemberId == memberId && X.EndDate > dateTime).MaxAsync(X => (DateTime?) X.EndDate , ct);
+        }
     }
 }

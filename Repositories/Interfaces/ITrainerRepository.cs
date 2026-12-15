@@ -3,14 +3,7 @@ using System.Linq.Expressions;
 
 namespace GYMSystem_Part06.Repositories.Interfaces
 {
-    public interface ITrainerRepository
+    public interface ITrainerRepository : IGenericRepository<Trainer>
     {
-        Task<IEnumerable<Trainer>> GetAllAsync(CancellationToken ct = default);
-        Task<Trainer?> GetByIdAsync(int id, CancellationToken ct = default);
-        Task<int> AddAsync(Trainer trainer, CancellationToken ct = default);
-        Task<int> UpdateAsync(CancellationToken ct = default);
-        Task<int> DeleteAsync(Trainer trainer, CancellationToken ct = default);
-        Task<bool> CheckEmailPhoneAsyncAsync(Expression<Func<Trainer, bool>> exp, CancellationToken ct = default);
-        Task<Trainer?> GetFirstOrDefault(Expression<Func<Trainer, bool>> exp, CancellationToken ct = default);
     }
 }

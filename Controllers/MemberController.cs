@@ -27,16 +27,22 @@ namespace GYMSystem_Part06.Controllers
 
         #region Get Member Details
 
-        public async Task<IActionResult> Details(int id, CancellationToken ct = default)
+        public async Task<IActionResult> Details(int id, string? returnUrl = null, CancellationToken ct = default)
         {
             var memberDetails = await _memberService.GetMemberDetailsAsync(id, ct);
+
+            var safeReturnUrl = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl)
+                ? returnUrl
+                : Url.Action(nameof(Index), "Member");
 
             if (memberDetails == null)
             {
                 TempData["ErrorMessage"] = $"Member with ID {id} not found.";
-                
-                return RedirectToAction("Index");
+
+                return LocalRedirect(safeReturnUrl!);
             }
+
+            ViewBag.ReturnUrl = safeReturnUrl;
 
             return View(memberDetails);
         }
