@@ -44,7 +44,7 @@ namespace GYMSystem_Part06.Services.Classes
 
         public async Task<bool> AddTrainerAsync(CreateTrainerViewModel model, CancellationToken ct = default)
         {
-            if (await trainerRepository.CheckEmailPhoneAsyncAsync(t => t.Email == model.Email && t.Phone == model.Phone, ct))
+            if (await trainerRepository.AnyAsync(t => t.Email == model.Email && t.Phone == model.Phone, ct))
                 return false;
 
             var trainer = _mapper.Map<Trainer>(model);
@@ -71,7 +71,7 @@ namespace GYMSystem_Part06.Services.Classes
             if (trainer == null)
                 return false;
 
-            var isEmailPhoneTaken = await trainerRepository.CheckEmailPhoneAsyncAsync(m => (m.Email == model.Email && m.Phone == model.Phone) && m.Id != Id, ct);
+            var isEmailPhoneTaken = await trainerRepository.AnyAsync(m => (m.Email == model.Email && m.Phone == model.Phone) && m.Id != Id, ct);
 
             if (isEmailPhoneTaken)
                 return false;

@@ -2,6 +2,7 @@
 using AutoMapper.Execution;
 using GYMSystem_Part06.Entites;
 using GYMSystem_Part06.ViewModels.Member;
+using GYMSystem_Part06.ViewModels.MemberShip;
 using GYMSystem_Part06.ViewModels.Trainers;
 using Member = GYMSystem_Part06.Entites.Member;
 
@@ -14,6 +15,7 @@ namespace GYMSystem_Part06.Profiles
         {
             MemberMapping();
             TrainerMapping();
+            MemberShipMapping();
         }
 
         private void MemberMapping()
@@ -90,6 +92,18 @@ namespace GYMSystem_Part06.Profiles
                     dest.UpdatedAt = DateTime.Now;
                 });
 
+        }
+
+        private void MemberShipMapping()
+        {
+            CreateMap<MemberShip, MemberShipViewModel>()
+                .ForMember(dest => dest.MemberId, opt => opt.MapFrom(src => src.MemberId))
+                .ForMember(dest => dest.MemberName, opt => opt.MapFrom(src => src.Member.Name))
+                .ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.Plan.Name));
+
+            CreateMap<Member, MemberSelectListViewModel>();
+
+            CreateMap<Plan, PlanSelectListViewModel>();
         }
     }
 }

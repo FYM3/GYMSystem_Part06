@@ -1,10 +1,11 @@
 ﻿using GYMSystem_Part06.Entites;
+using System.Linq.Expressions;
 
 namespace GYMSystem_Part06.Repositories.Interfaces
 {
     public interface IPlanRepository
     {
-        Task<IEnumerable<Plan>> GetAllPlansAsync(CancellationToken ct = default);
+        Task<IEnumerable<Plan>> GetAllPlansAsync(Expression<Func<Plan, bool>>? exp = null, CancellationToken ct = default);
 
         Task<Plan?> GetPlanByIdAsync(int Id, CancellationToken ct = default);
 
